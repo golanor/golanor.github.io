@@ -1,0 +1,30 @@
+{{- $isHe := eq .Language.Lang "he" -}}
+{{- $isPosts := and (eq .Section "blog") (ne .Layout "archives") -}}
+{{- $isArchives := eq .Layout "archives" -}}
+{{- $isTags := or (eq .Kind "taxonomy") (eq .Kind "term") -}}
+<nav class="blog-subnav" aria-label="{{ if $isHe }}ניווט בבלוג{{ else }}Blog navigation{{ end }}">
+  <ul class="blog-subnav-links">
+    {{- if $isHe }}
+    <li><a href="/he/blog/"{{ if $isPosts }} aria-current="page"{{ end }}>רשומות</a></li>
+    <li><a href="/he/blog/archives/"{{ if $isArchives }} aria-current="page"{{ end }}>ארכיון</a></li>
+    <li><a href="/he/tags/"{{ if $isTags }} aria-current="page"{{ end }}>תגיות</a></li>
+    <li><a href="/he/blog/index.xml">RSS</a></li>
+    {{- else }}
+    <li><a href="/blog/"{{ if $isPosts }} aria-current="page"{{ end }}>Posts</a></li>
+    <li><a href="/blog/archives/"{{ if $isArchives }} aria-current="page"{{ end }}>Archives</a></li>
+    <li><a href="/tags/"{{ if $isTags }} aria-current="page"{{ end }}>Tags</a></li>
+    <li><a href="/blog/index.xml">RSS</a></li>
+    {{- end }}
+  </ul>
+  <div class="blog-lang-switch">
+    {{- if $isHe }}
+      {{- $enLink := "/blog/" -}}
+      {{- range .Translations }}{{ if eq .Language.Lang "en" }}{{ $enLink = .RelPermalink }}{{ end }}{{ end -}}
+      <a class="lang-pill" href="{{ $enLink }}" hreflang="en" lang="en">English</a>
+    {{- else }}
+      {{- $heLink := "/he/blog/" -}}
+      {{- range .Translations }}{{ if eq .Language.Lang "he" }}{{ $heLink = .RelPermalink }}{{ end }}{{ end -}}
+      <a class="lang-pill" href="{{ $heLink }}" hreflang="he" lang="he">עברית</a>
+    {{- end }}
+  </div>
+</nav>

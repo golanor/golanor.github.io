@@ -1,0 +1,71 @@
+{{- define "main" -}}
+<article class="projects-page">
+  <header class="page-header">
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}
+    <p class="page-subtitle">{{ . }}</p>
+    {{- end }}
+  </header>
+
+  {{- with .Content }}
+  <div class="prose page-intro">{{ . }}</div>
+  {{- end }}
+
+  {{- $pages := .Pages.ByWeight -}}
+  {{- $categories := slice -}}
+  {{- range $pages -}}
+    {{- with .Params.category -}}
+      {{- if not (in $categories .) -}}
+        {{- $categories = $categories | append . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- if gt (len $categories) 0 -}}
+    {{- range $cat := $categories }}
+    <section class="project-category" aria-labelledby="cat-{{ $cat | urlize }}">
+      <h2 id="cat-{{ $cat | urlize }}" class="category-heading">{{ $cat }}</h2>
+      <div class="project-grid">
+        {{- range where $pages "Params.category" $cat }}
+          {{- $href := .Params.external_url | default .RelPermalink -}}
+          {{- $isExternal := isset .Params "external_url" -}}
+          <article class="project-card">
+            <a class="project-card-link" href="{{ $href }}"{{ if $isExternal }} target="_blank" rel="noopener"{{ end }}>
+              <h3>
+                {{ .Title }}
+                {{- if $isExternal }}
+                <span class="external-indicator" aria-label="(external link)">&#8599;</span>
+                {{- end }}
+              </h3>
+              {{- with .Description }}
+              <p>{{ . }}</p>
+              {{- end }}
+            </a>
+          </article>
+        {{- end }}
+      </div>
+    </section>
+    {{- end }}
+  {{- else -}}
+    <div class="project-grid">
+      {{- range $pages }}
+        {{- $href := .Params.external_url | default .RelPermalink -}}
+        {{- $isExternal := isset .Params "external_url" -}}
+        <article class="project-card">
+          <a class="project-card-link" href="{{ $href }}"{{ if $isExternal }} target="_blank" rel="noopener"{{ end }}>
+            <h3>
+              {{ .Title }}
+              {{- if $isExternal }}
+              <span class="external-indicator" aria-label="(external link)">&#8599;</span>
+              {{- end }}
+            </h3>
+            {{- with .Description }}
+            <p>{{ . }}</p>
+            {{- end }}
+          </a>
+        </article>
+      {{- end }}
+    </div>
+  {{- end -}}
+</article>
+{{- end -}}

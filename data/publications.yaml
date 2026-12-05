@@ -1,0 +1,35 @@
+# Add publications here (displayed in reverse chronological order).
+# Supported fields per entry:
+#   title:     Paper title (required)
+#   authors:   List of author names; "Or Golan" is automatically highlighted (required)
+#   venue:     Journal, conference, or preprint string (required)
+#   abbr:      Short venue badge shown in the left column (optional, e.g. "PRL", "arXiv")
+#   year:      Publication year as integer (required)
+#   selected:  true to feature on the About homepage (optional, default false)
+#   arxiv:     arXiv identifier without URL prefix, e.g. "1711.11064" (optional)
+#   doi:       DOI string without URL prefix, e.g. "10.1103/..." (optional)
+#   pdf:       Full URL or site path like "/files/paper.pdf" (optional)
+#   code:      URL to repository (optional)
+#   slides:    URL or path to slides (optional)
+#   poster:    URL or path to poster (optional)
+#   blog:      URL or path to an accompanying blog post (optional)
+#   abstract:  Plain text or short Markdown abstract shown in a disclosure (optional)
+#   bibtex:    BibTeX entry shown in a disclosure with a copy button (optional)
+
+- title: "Majorana Zero Modes in Synthetic Dimensions"
+  authors:
+    - "Or Golan"
+    - "Eran Sela"
+    - "Kirill Shtengel"
+  venue: "arXiv preprint arXiv:1711.11064"
+  abbr: "arXiv"
+  year: 2017
+  selected: true
+  arxiv: "1711.11064"
+  bibtex: |
+    @article{golan2017majorana,
+      title={Majorana Zero Modes in Synthetic Dimensions},
+      author={Golan, Or and Sela, Eran and Shtengel, Kirill},
+      journal={arXiv preprint arXiv:1711.11064},
+      year={2017}
+    }

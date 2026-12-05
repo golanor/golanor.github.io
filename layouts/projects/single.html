@@ -1,0 +1,19 @@
+{{- define "main" -}}
+<article class="project-single">
+  <header class="page-header">
+    <p class="breadcrumb"><a href="/projects/">&larr; Projects</a></p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}
+    <p class="page-subtitle">{{ . }}</p>
+    {{- end }}
+    {{- with .Params.github }}
+    <p class="project-meta-links">
+      <a class="pub-btn" href="{{ . }}" rel="noopener">GitHub Repository</a>
+    </p>
+    {{- end }}
+  </header>
+  <div class="prose">
+    {{ .Content }}
+  </div>
+</article>
+{{- end -}}

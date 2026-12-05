@@ -1,0 +1,109 @@
+{{- define "main" -}}
+{{- if eq .Language.Lang "he" -}}
+<section class="redirect-notice">
+  <h1>{{ site.Title }}</h1>
+  <p>מעביר לבלוג בעברית… <a href="/he/blog/">לחץ כאן אם הדף לא עבר אוטומטית</a>.</p>
+  <meta http-equiv="refresh" content="0; url=/he/blog/">
+</section>
+{{- else -}}
+<article class="about-page">
+  <header class="page-header about-header">
+    <h1><span class="brand-first">{{ site.Params.firstName | default "Or" }}</span> <span class="brand-last">{{ site.Params.lastName | default "Golan" }}</span></h1>
+    {{- with .Params.subtitle }}
+    <p class="page-subtitle">{{ . }}</p>
+    {{- end }}
+  </header>
+
+  <section class="about-bio">
+    {{- with .Params.profile_image }}
+      {{- with resources.Get . }}
+        {{- $smallWebp := .Resize "400x webp q82" -}}
+        {{- $largeWebp := .Resize "800x webp q82" -}}
+        {{- $largeJpg := .Resize "800x jpg q85" -}}
+        <figure class="profile-figure">
+          <picture>
+            <source type="image/webp" srcset="{{ $smallWebp.RelPermalink }} 400w, {{ $largeWebp.RelPermalink }} 800w" sizes="(max-width: 600px) 70vw, 240px">
+            <img src="{{ $largeJpg.RelPermalink }}"
+                 alt="{{ site.Params.author }}"
+                 width="{{ $largeJpg.Width }}"
+                 height="{{ $largeJpg.Height }}"
+                 fetchpriority="high"
+                 decoding="async">
+          </picture>
+          {{- with $.Params.profile_caption }}
+          <figcaption class="profile-caption">{{ . | safeHTML }}</figcaption>
+          {{- end }}
+        </figure>
+      {{- end }}
+    {{- end }}
+
+    <div class="prose clearfix">
+      {{ .Content }}
+    </div>
+  </section>
+
+  {{- if .Params.show_news }}
+    {{- with hugo.Data.news }}
+    <section class="home-section" aria-labelledby="news-heading">
+      <h2 id="news-heading">news</h2>
+      <div class="news-table-wrap">
+        <table class="news-table">
+          <tbody>
+            {{- range first (site.Params.newsLimit | default 5) . }}
+            <tr>
+              <th scope="row">{{ (time.AsTime .date).Format "Jan 2, 2006" }}</th>
+              <td>{{ .text | markdownify }}</td>
+            </tr>
+            {{- end }}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    {{- end }}
+  {{- end }}
+
+  {{- if .Params.show_selected_papers }}
+    {{- $selected := where (hugo.Data.publications | default slice) "selected" true -}}
+    {{- if gt (len $selected) 0 }}
+    <section class="home-section" aria-labelledby="selected-papers-heading">
+      <div class="section-head-row">
+        <h2 id="selected-papers-heading">selected publications</h2>
+        <a class="section-more" href="/publications/">all publications &rarr;</a>
+      </div>
+      <ol class="pub-list">
+        {{- range $selected }}
+          {{- partial "pub-item.html" . }}
+        {{- end }}
+      </ol>
+    </section>
+    {{- end }}
+  {{- end }}
+
+  {{- if .Params.show_latest_posts }}
+    {{- $posts := where site.RegularPages "Section" "blog" -}}
+    {{- if gt (len $posts) 0 }}
+    <section class="home-section" aria-labelledby="latest-posts-heading">
+      <div class="section-head-row">
+        <h2 id="latest-posts-heading">latest posts</h2>
+        <a class="section-more" href="/blog/">all posts &rarr;</a>
+      </div>
+      <ul class="latest-posts-list">
+        {{- range first (site.Params.latestPostsLimit | default 3) $posts }}
+        <li>
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        </li>
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+  {{- end }}
+
+  {{- if .Params.show_social }}
+  <section class="home-social" aria-label="Contact and profiles">
+    {{- partial "social.html" . }}
+  </section>
+  {{- end }}
+</article>
+{{- end -}}
+{{- end -}}

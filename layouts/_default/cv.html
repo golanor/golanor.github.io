@@ -1,0 +1,58 @@
+{{- define "main" -}}
+<article class="cv-page">
+  <header class="page-header cv-header">
+    <div class="cv-title-row">
+      <h1>{{ .Title }}</h1>
+      {{- if fileExists "static/files/cv.pdf" }}
+      <a class="pub-btn cv-pdf-btn" href="/files/cv.pdf" rel="noopener">Download PDF</a>
+      {{- end }}
+    </div>
+    {{- with .Description }}
+    <p class="page-subtitle">{{ . }}</p>
+    {{- end }}
+  </header>
+
+  {{- with .Content }}
+  <div class="prose page-intro">{{ . }}</div>
+  {{- end }}
+
+  {{- with hugo.Data.cv.sections }}
+  <div class="cv-sections">
+    {{- range . }}
+    <section class="cv-card" aria-labelledby="cv-{{ .title | urlize }}">
+      <h2 id="cv-{{ .title | urlize }}">{{ .title }}</h2>
+      {{- with .entries }}
+      <dl class="cv-entries">
+        {{- range . }}
+        <div class="cv-entry">
+          <dt class="cv-period">{{ .period }}</dt>
+          <dd class="cv-body">
+            <div class="cv-entry-title">{{ .title }}</div>
+            {{- with .institution }}
+            <div class="cv-entry-inst">{{ . }}</div>
+            {{- end }}
+            {{- with .details }}
+            <ul class="cv-entry-details">
+              {{- range . }}
+              <li>{{ . }}</li>
+              {{- end }}
+            </ul>
+            {{- end }}
+          </dd>
+        </div>
+        {{- end }}
+      </dl>
+      {{- end }}
+      {{- with .items }}
+      <ul class="cv-bullets">
+        {{- range . }}
+        <li>{{ . }}</li>
+        {{- end }}
+      </ul>
+      {{- end }}
+    </section>
+    {{- end }}
+  </div>
+  {{- end }}
+</article>
+{{- end -}}

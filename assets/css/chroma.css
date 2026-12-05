@@ -1,0 +1,133 @@
+/* Chroma syntax highlighting — Light & Dark token pairs */
+.chroma {
+  color: var(--text);
+  background-color: var(--code-bg);
+}
+
+.chroma .err { color: #b91c1c; }
+.chroma .hl { background-color: rgba(181, 9, 172, 0.12); display: block; }
+.chroma .c, .chroma .ch, .chroma .cm, .chroma .c1, .chroma .cs, .chroma .cp, .chroma .cpf {
+  color: #6a737d;
+  font-style: italic;
+}
+.chroma .k, .chroma .kc, .chroma .kd, .chroma .kn, .chroma .kp, .chroma .kr, .chroma .kt {
+  color: #a626a4;
+  font-weight: 600;
+}
+.chroma .o, .chroma .ow { color: #0184bc; }
+.chroma .n, .chroma .na, .chroma .nb, .chroma .nc, .chroma .no, .chroma .nd, .chroma .nf, .chroma .nx {
+  color: #4078f2;
+}
+.chroma .nt, .chroma .nv, .chroma .vi { color: #e45649; }
+.chroma .s, .chroma .sa, .chroma .sb, .chroma .sc, .chroma .dl, .chroma .sd, .chroma .s2, .chroma .se, .chroma .sh, .chroma .si, .chroma .sx, .chroma .sr, .chroma .s1, .chroma .ss {
+  color: #50a14f;
+}
+.chroma .m, .chroma .mb, .chroma .mf, .chroma .mh, .chroma .mi, .chroma .il, .chroma .mo {
+  color: #986801;
+}
+.chroma .gd { color: #b91c1c; }
+.chroma .gi { color: #15803d; }
+.chroma .gs { font-weight: 700; }
+.chroma .ge { font-style: italic; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .err { color: #f87171; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .c,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .ch,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .cm,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .c1,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .cs,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .cp,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .cpf { color: #8b949e; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .k,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .kc,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .kd,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .kn,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .kp,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .kr,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .kt { color: #c678dd; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .o,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .ow { color: #56b6c2; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .n,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .na,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .nb,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .nc,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .no,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .nd,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .nf,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .nx { color: #61afef; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .nt,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .nv,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .vi { color: #e06c75; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .s,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .sa,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .sb,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .sc,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .dl,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .sd,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .s2,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .se,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .sh,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .si,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .sx,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .sr,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .s1,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .ss { color: #98c379; }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .m,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .mb,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .mf,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .mh,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .mi,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .il,
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chroma .mo { color: #d19a66; }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .err { color: #f87171; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .c,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .ch,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .cm,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .c1,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .cs,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .cp,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .cpf { color: #8b949e; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .k,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .kc,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .kd,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .kn,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .kp,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .kr,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .kt { color: #c678dd; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .o,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .ow { color: #56b6c2; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .n,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .na,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .nb,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .nc,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .no,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .nd,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .nf,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .nx { color: #61afef; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .nt,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .nv,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .vi { color: #e06c75; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .s,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .sa,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .sb,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .sc,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .dl,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .sd,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .s2,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .se,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .sh,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .si,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .sx,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .sr,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .s1,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .ss { color: #98c379; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .m,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .mb,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .mf,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .mh,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .mi,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .il,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chroma .mo { color: #d19a66; }

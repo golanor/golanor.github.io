@@ -1,0 +1,30 @@
+/* Bidirectional (Hebrew RTL + LTR code/math/citations) support */
+
+/* Code is always LTR, even inside RTL paragraphs */
+.post-content pre,
+.post-content .highlight {
+  direction: ltr;
+  text-align: left;
+}
+
+/* Inline code isolated so surrounding Hebrew punctuation isn't reordered */
+.post-content code {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Equations are always LTR */
+mjx-container {
+  direction: ltr;
+}
+
+/* Bibliography entries (citeproc/CSL output) are English -> LTR */
+.csl-bib-body {
+  direction: ltr;
+  text-align: left;
+}
+
+/* Dates / reading time render cleanly in RTL */
+.post-meta {
+  unicode-bidi: plaintext;
+}

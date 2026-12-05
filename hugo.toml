@@ -1,0 +1,66 @@
+baseURL = "https://golanor.github.io/"
+title = "Or Golan"
+defaultContentLanguage = "en"
+enableRobotsTXT = true
+enableEmoji = true
+
+[pagination]
+  pagerSize = 10
+
+[markup]
+  [markup.highlight]
+    noClasses = false
+    guessSyntax = false
+    lineNos = false
+  [markup.goldmark.renderer]
+    unsafe = true            # ox-hugo emits raw HTML
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false
+
+[languages]
+  [languages.en]
+    locale = "en"
+    label = "English"
+    weight = 1
+    direction = "ltr"
+    title = "Or Golan"
+    [languages.en.params]
+      author = "Or Golan"
+      description = "PhD student in quantum physics at the Hebrew University of Jerusalem — research in quantum computing, quantum error correction, and AI."
+
+  [languages.he]
+    locale = "he"
+    label = "עברית"
+    weight = 2
+    direction = "rtl"
+    title = "הבלוג של אור גולן"
+    [languages.he.params]
+      author = "אור גולן"
+      description = "רשימות על מחשוב קוונטי, פיזיקה ובינה מלאכותית — נכתב, בעקשנות, כולו ב-Emacs."
+
+[params]
+  firstName = "Or"
+  lastName = "Golan"
+  author = "Or Golan"
+  description = "PhD student in quantum physics at the Hebrew University of Jerusalem — research in quantum computing, quantum error correction, and AI."
+  newsLimit = 5
+  latestPostsLimit = 3
+  math = true
+  comments = true
+  goatcounter = "https://golanor.goatcounter.com/count"
+
+  [params.giscus]
+    repo = "golanor/blog"
+    repoId = "R_kgDOTj2tJQ"
+    category = "Announcements"
+    categoryId = "DIC_kwDOTj2tJc4DFKnC"
+
+  [params.social]
+    github = "https://github.com/golanor"
+    scholar = "https://scholar.google.com/citations?user=lQA4-qYAAAAJ&hl=en"
+    x = "https://x.com/orgolan"
+    bluesky = "https://bsky.app/profile/orgq.bsky.social"
+    linkedin = "https://www.linkedin.com/in/golanor/"
+    # email = "myself@mail.golanor.com"

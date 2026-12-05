@@ -1,0 +1,78 @@
+{{- $selfName := site.Params.author | default "Or Golan" -}}
+<li class="pub-item">
+  <div class="pub-abbr-col">
+    {{- with .abbr }}
+    <span class="pub-badge">{{ . }}</span>
+    {{- end }}
+  </div>
+  <div class="pub-main-col">
+    <div class="pub-title">{{ .title }}</div>
+    <div class="pub-authors">
+      {{- $authors := .authors -}}
+      {{- $count := len $authors -}}
+      {{- range $idx, $name := $authors -}}
+        {{- if gt $idx 0 -}}
+          {{- if eq $idx (sub $count 1) -}}
+            {{- if gt $count 2 }}, and {{ else }} and {{ end -}}
+          {{- else -}}, {{ end -}}
+        {{- end -}}
+        {{- if eq $name $selfName -}}
+          <em class="author-self">{{ $name }}</em>
+        {{- else -}}
+          <span>{{ $name }}</span>
+        {{- end -}}
+      {{- end -}}
+    </div>
+    <div class="pub-venue">
+      <em>{{ .venue }}</em>{{ with .year }}, {{ . }}{{ end }}
+    </div>
+
+    <div class="pub-links">
+      {{- with .arxiv }}
+      <a class="pub-btn" href="https://arxiv.org/abs/{{ . }}" rel="noopener">arXiv</a>
+      {{- end }}
+      {{- with .doi }}
+      <a class="pub-btn" href="https://doi.org/{{ . }}" rel="noopener">DOI</a>
+      {{- end }}
+      {{- with .pdf }}
+      <a class="pub-btn" href="{{ . }}" rel="noopener">PDF</a>
+      {{- end }}
+      {{- with .code }}
+      <a class="pub-btn" href="{{ . }}" rel="noopener">Code</a>
+      {{- end }}
+      {{- with .slides }}
+      <a class="pub-btn" href="{{ . }}" rel="noopener">Slides</a>
+      {{- end }}
+      {{- with .poster }}
+      <a class="pub-btn" href="{{ . }}" rel="noopener">Poster</a>
+      {{- end }}
+      {{- with .blog }}
+      <a class="pub-btn" href="{{ . }}">Blog</a>
+      {{- end }}
+    </div>
+
+    {{- if or .abstract .bibtex }}
+    <div class="pub-disclosures">
+      {{- with .abstract }}
+      <details class="pub-details">
+        <summary>Abstract</summary>
+        <div class="pub-details-body">
+          <p>{{ . }}</p>
+        </div>
+      </details>
+      {{- end }}
+      {{- with .bibtex }}
+      <details class="pub-details">
+        <summary>BibTeX</summary>
+        <div class="pub-details-body">
+          <div class="bibtex-wrap">
+            <button type="button" class="copy-btn bibtex-copy" aria-label="Copy BibTeX">Copy</button>
+            <pre tabindex="0" role="region" aria-label="BibTeX citation"><code>{{ . | strings.TrimRight "\n" }}</code></pre>
+          </div>
+        </div>
+      </details>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+</li>

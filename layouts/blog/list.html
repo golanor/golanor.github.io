@@ -1,0 +1,61 @@
+{{- define "main" -}}
+{{- $isHe := eq .Language.Lang "he" -}}
+<section class="blog-list-page">
+  {{- partial "blog-subnav.html" . }}
+
+  <header class="page-header">
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}
+    <p class="page-subtitle">{{ . }}</p>
+    {{- end }}
+  </header>
+
+  {{- $paginator := .Paginate .Pages -}}
+  {{- if gt (len $paginator.Pages) 0 -}}
+  <ul class="post-list">
+    {{- range $paginator.Pages }}
+    <li class="post-card">
+      <div class="post-meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2.1.2006" }}</time>
+        <span aria-hidden="true">&middot;</span>
+        <span>
+          {{- if $isHe -}}
+            {{ .ReadingTime }} דקות קריאה
+          {{- else -}}
+            {{ .ReadingTime }} min read
+          {{- end -}}
+        </span>
+      </div>
+      <h2 class="post-card-title">
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      </h2>
+      {{- with .Summary }}
+      <p class="post-card-summary">{{ . | plainify | truncate 220 }}</p>
+      {{- end }}
+      {{- with .Params.tags }}
+      <ul class="tag-pills" aria-label="{{ if $isHe }}תגיות{{ else }}Tags{{ end }}">
+        {{- range . }}
+        <li><a href="{{ (printf "tags/%s/" (. | urlize)) | relLangURL }}">#{{ . }}</a></li>
+        {{- end }}
+      </ul>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ul>
+
+  {{- if gt $paginator.TotalPages 1 }}
+  <nav class="pagination" aria-label="{{ if $isHe }}דפדוף{{ else }}Pagination{{ end }}">
+    {{- if $paginator.HasPrev }}
+    <a class="pub-btn" href="{{ $paginator.Prev.URL }}">&larr; {{ if $isHe }}הקודם{{ else }}Newer{{ end }}</a>
+    {{- end }}
+    <span class="pagination-info">{{ $paginator.PageNumber }} / {{ $paginator.TotalPages }}</span>
+    {{- if $paginator.HasNext }}
+    <a class="pub-btn" href="{{ $paginator.Next.URL }}">{{ if $isHe }}הבא{{ else }}Older{{ end }} &rarr;</a>
+    {{- end }}
+  </nav>
+  {{- end }}
+  {{- else -}}
+  <p>{{ if $isHe }}עדיין אין רשומות.{{ else }}No posts yet.{{ end }}</p>
+  {{- end -}}
+</section>
+{{- end -}}

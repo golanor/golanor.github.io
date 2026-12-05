@@ -1,0 +1,25 @@
+{{- define "main" -}}
+{{- $isHe := eq .Language.Lang "he" -}}
+<section class="terms-page">
+  {{- partial "blog-subnav.html" . }}
+
+  <header class="page-header">
+    <h1>{{ if $isHe }}תגיות{{ else }}{{ .Title }}{{ end }}</h1>
+  </header>
+
+  {{- if gt (len .Data.Terms) 0 -}}
+  <ul class="terms-list">
+    {{- range .Data.Terms.ByCount }}
+    <li>
+      <a class="term-pill" href="{{ .Page.RelPermalink }}">
+        <span>#{{ .Page.Title }}</span>
+        <span class="term-count">({{ .Count }})</span>
+      </a>
+    </li>
+    {{- end }}
+  </ul>
+  {{- else -}}
+  <p>{{ if $isHe }}אין תגיות עדיין.{{ else }}No tags yet.{{ end }}</p>
+  {{- end -}}
+</section>
+{{- end -}}

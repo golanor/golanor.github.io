@@ -1,0 +1,49 @@
+# Structured academic CV rendered by layouts/_default/cv.html.
+# To enable a "Download PDF" button automatically, drop your PDF at:
+#   static/files/cv.pdf
+
+sections:
+  - title: "Education"
+    entries:
+      - period: "Present"
+        title: "Ph.D. in Quantum Physics"
+        institution: "Racah Institute of Physics, Hebrew University of Jerusalem"
+        details:
+          - "Advisor: Prof. Alex Retzker"
+          - "Research focus: physics of quantum computers and quantum error correction."
+      - period: "M.Sc."
+        title: "M.Sc. in Physics"
+        institution: "Raymond and Beverly Sackler School of Physics and Astronomy, Tel Aviv University"
+        details:
+          - "Advisor: Prof. Eran Sela"
+          - "Thesis research on topological phases of matter and Majorana zero modes in synthetic dimensions."
+
+  - title: "Research & Industry Experience"
+    entries:
+      - period: "3 internships"
+        title: "Applied Scientist / Research Intern"
+        institution: "AWS Center for Quantum Computing"
+        details:
+          - "Completed three research internships working on quantum computing and quantum error correction."
+      - period: "2020 –"
+        title: "Quantum Scientist"
+        institution: "Qedma Quantum Computing"
+        details:
+          - "Worked on quantum error mitigation, quantum algorithms, and software tools for quantum hardware."
+      - period: "– 2020"
+        title: "Data Scientist"
+        institution: "SimilarWeb"
+        details:
+          - "Applied statistical modeling and machine learning to large-scale web intelligence datasets."
+      - period: "9 months"
+        title: "Data Scientist / Early Engineer"
+        institution: "Manto"
+        details:
+          - "Early-stage AI startup."
+
+  - title: "Research Interests"
+    items:
+      - "Quantum Error Correction & Fault-Tolerant Quantum Computation"
+      - "Physics of Quantum Computers & Open Quantum Systems"
+      - "Topological Phases of Matter"
+      - "AI Tools & Cognitive Friction in Scientific Research"
