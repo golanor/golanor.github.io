@@ -25,7 +25,10 @@ You can also author Markdown files directly in `content/blog/` using `hugo new c
 
 - **About bio & profile photo**: edit `content/_index.md` and `assets/images/prof_pic.jpg`.
 - **News**: add entries to `data/news.yaml`.
-- **Publications**: add entries to `data/publications.yaml` (`selected: true` features a paper on the homepage).
+- **Publications**: generated from ORCID ([0009-0003-1911-1712](https://orcid.org/0009-0003-1911-1712)) into `data/publications.json` — don't edit that file by hand.
+  - Add a paper by adding it to your ORCID record (e.g. import it from arXiv/Crossref there). The **Update publications from ORCID** workflow runs every Monday, commits any changes, and redeploys; run it sooner from the repo's Actions tab, or locally with `python3 scripts/update_publications.py` (Python 3.11+, no dependencies).
+  - Authors, venue, abstract, and BibTeX come from each DOI. A preprint and its published version are merged into one entry.
+  - Hand-set fields — `selected = true` (feature on the homepage), `hide = true`, `abbr`, `pdf`, `code`, `slides`, `poster`, `blog` — go in `data/publication_overrides.toml`, keyed by arXiv id or DOI.
 - **Projects**: add Markdown files under `content/projects/` (set `external_url` to link directly to an external repository or page).
 - **CV**: edit `data/cv.yaml`. Dropping a PDF at `static/files/cv.pdf` automatically enables the **Download PDF** button on `/cv/`.
 

@@ -1,0 +1,22 @@
+# Hand-maintained additions to the publication list.
+#
+# data/publications.json is GENERATED from ORCID by
+# scripts/update_publications.py — don't edit it by hand. Put anything you
+# want to add or change here instead; it is applied on top of the fetched data.
+#
+# Each table is keyed by the paper's arXiv id (e.g. "2506.03239") or DOI
+# (lowercase, e.g. "10.1103/1nt2-f7gl"). Any field from the fetched entry can
+# be overridden, and these extra fields are supported:
+#
+#   selected = true      feature the paper on the About homepage
+#   hide     = true      leave the paper off the site
+#   abbr     = "PRXQ"    venue badge text
+#   pdf / code / slides / poster / blog = "URL or /site/path"
+
+# Cavity-Mediated Cross-Cross-Resonance Gate (PRX Quantum)
+["10.1103/1nt2-f7gl"]
+selected = true
+
+# All-to-All Connectivity in Superconducting Qubits via Metamaterial-Mediated Interactions
+["2611.01180"]
+selected = true

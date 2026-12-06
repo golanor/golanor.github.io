@@ -8,18 +8,36 @@
   <div class="pub-main-col">
     <div class="pub-title">{{ .title }}</div>
     <div class="pub-authors">
-      {{- $authors := .authors -}}
-      {{- $count := len $authors -}}
-      {{- range $idx, $name := $authors -}}
-        {{- if gt $idx 0 -}}
-          {{- if eq $idx (sub $count 1) -}}
-            {{- if gt $count 2 }}, and {{ else }} and {{ end -}}
-          {{- else -}}, {{ end -}}
+      {{- $authors := .authors | default slice -}}
+      {{- $total := len $authors -}}
+      {{- if gt $total 15 -}}
+        {{- /* Long collaboration lists: first 5, then self, then a count. */ -}}
+        {{- $shown := first 5 $authors -}}
+        {{- $skipSelf := and (in $authors $selfName) (not (in $shown $selfName)) -}}
+        {{- $hidden := sub $total 5 -}}
+        {{- if $skipSelf }}{{ $hidden = sub $hidden 1 }}{{ end -}}
+        {{- range $idx, $name := $shown -}}
+          {{- if gt $idx 0 }}, {{ end -}}
+          {{- if eq $name $selfName -}}
+            <em class="author-self">{{ $name }}</em>
+          {{- else -}}
+            <span>{{ $name }}</span>
+          {{- end -}}
         {{- end -}}
-        {{- if eq $name $selfName -}}
-          <em class="author-self">{{ $name }}</em>
-        {{- else -}}
-          <span>{{ $name }}</span>
+        {{- if $skipSelf }}, &hellip;, <em class="author-self">{{ $selfName }}</em>{{ end -}}
+        , and <abbr class="author-more" title="{{ delimit $authors ", " }}">{{ $hidden }} others</abbr>
+      {{- else -}}
+        {{- range $idx, $name := $authors -}}
+          {{- if gt $idx 0 -}}
+            {{- if eq $idx (sub $total 1) -}}
+              {{- if gt $total 2 }}, and {{ else }} and {{ end -}}
+            {{- else -}}, {{ end -}}
+          {{- end -}}
+          {{- if eq $name $selfName -}}
+            <em class="author-self">{{ $name }}</em>
+          {{- else -}}
+            <span>{{ $name }}</span>
+          {{- end -}}
         {{- end -}}
       {{- end -}}
     </div>
