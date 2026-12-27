@@ -26,12 +26,6 @@ sections:
 
   - title: "Work Experience"
     entries:
-      - period: "Jan. 2024 \u2013 Now"
-        title: "Physics PhD Candidate"
-        institution: "Hebrew University - Retzker's Group, Jerusalem, Israel"
-        details:
-          - "Research on quantum error correction and on extending the connectivity of superconducting qubits."
-          - "Design and simulation of experimental platforms, in close collaboration with experimental groups."
       - period: "Jun. 2024 \u2013 Now"
         title: "Research Scientist Intern"
         institution: "Center for Quantum Computing, Amazon Web Services, Tel Aviv, Israel"
@@ -46,16 +40,6 @@ sections:
           - "Set up the company's technical stack: tooling, libraries, cloud platform and CI/CD."
           - "Designed qubit characterization and optimal control software."
           - "Led research on qubit stability and hybrid quantum-classical algorithms."
-      - period: "Mar. 2019 \u2013 Nov. 2020"
-        title: "Data Scientist"
-        institution: "Similarweb, Tel Aviv, Israel"
-        details:
-          - "Designed and deployed a novel explainable alerting system for general-dimensional multinomial probabilities."
-      - period: "Oct. 2015 \u2013 Sep. 2018"
-        title: "Teaching Assistant"
-        institution: "Tel Aviv University, Tel Aviv, Israel"
-        details:
-          - "Quantum Mechanics 2, graduate Advanced Electromagnetism, mathematical methods and physics labs."
 
   - title: "Honors & Awards"
     entries:
