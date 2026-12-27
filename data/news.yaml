@@ -2,6 +2,9 @@
 # - date: "YYYY-MM-DD" (formatted as "Mon DD, YYYY" in the table)
 #   text: Markdown string (links, inline code, and emoji supported)
 
+- date: "2026-12-24"
+  text: "Published a new post on the blog: [Being a PhD Student in the age of AI, part 2](/blog/phd-ai-part-2/)."
+
 - date: "2026-12-05"
   text: "Launched the unified website and bilingual [blog](/blog/) at `golanor.github.io`."
 
